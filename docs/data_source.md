@@ -1,17 +1,19 @@
-# Data sources
+# Data
 
-All data is from the City of Melbourne Open Data portal. The sensors count movements, not images, so there is no personal information in it.
+### Dataset 1
 
-1. Pedestrian Counting System (counts per hour)
-   Link: https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-monthly-counts-per-hour/information/
-   Hourly pedestrian counts from sensors around the city, updated monthly
+- Name: Pedestrian_Counting_System_Monthly_counts_per_hour_may_2009_to_14_dec_2022.csv
+- Size: 403MB
+- Date: 30 Nov 2026
 
-- Columns
+### Dataset 2
 
-2. Historical hourly counts
+- Name: pedestrian-counting-system-monthly-counts-per-hour.csv
+- Size: 122MB
+- Date: 30 Nov 2026
 
-- Columns:
+### Dataset 3
 
-3. Pedestrian Counting System: Sensor Locations
-
-- Columns:
+- Name: pedestrian-counting-system-sensor-locations.csv
+- Size: 18KB
+- Date: Nov 30 2026
