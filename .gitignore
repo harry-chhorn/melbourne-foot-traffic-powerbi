@@ -6,6 +6,7 @@ __pycache__/
 
 # Data
 data/raw
+data/backup
 *.duckdb
 *.duckdb.wal
 
