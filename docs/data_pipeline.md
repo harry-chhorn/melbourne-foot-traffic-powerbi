@@ -12,7 +12,12 @@
    - archive: 2022-11-01 - 2024-11-29
    - recent: 2024-11-30 - Latest
    - Added `source` column to track where each row came from
-4. Quality checks
+4. Quality checks:
+   - Structure: correct columns and data types
+   - Completeness: no NULLs in key columns
+   - Uniqueness: duplicates found in Sep 2010 only, fixed in step 2
+   - Validity: no negative counts, all hours 0-23
+   - Consistency: direction_1 + direction_2 = pedestriancount
 
 ## Decision Notes
 
