@@ -1,4 +1,4 @@
-# Date Pipeline
+# Data Pipeline
 
 ## Steps
 
@@ -18,8 +18,31 @@
    - Uniqueness: duplicates found in Sep 2010 only, fixed in step 2
    - Validity: no negative counts, all hours 0-23
    - Consistency: direction_1 + direction_2 = pedestriancount
+   - Referential integrity: 18 sensors in counts not in sensor location (removed sensor), handled in step 6
+   - Coverage: no missing days; archive/recent skip hours with 0 pedestrians
+   - Outliers: spikes kept (events); 131 sensor-days with 0 all day (sensor offline)
+5. Fill missing hours and remove offline days (`counts_clean`):
+   - Removed offline sensor-days
+   - Filled missing hours with 0 for archive/recent, marked with `is_filled`
+   - Total pedestrian counts unchanged
+6. Build sensor table (`dim_sensor`):
+   - 134 active sensors from sensor locations
+   - 18 removed sensors named from historic
+   - Added `status` column: Active / Removed
+7. Export to `data/processed/` as parquet:
+   - pedestrian_counts.parquet: 7,713,310 rows
+   - dim_sensor.parquet: 152 rows
 
 ## Decision Notes
 
 - Recent dataset column names used as the standard (matches the live API)
 - Directions kept, only available from Nov 2022
+- Sensor names and coordinates come from dim_sensor, not the count files
+- Spikes kept: many happen at several sensors at the same time, which suggests events
+- Missing hours filled with 0 so averages are comparable across years
+
+## Known Issues
+
+- Archive dataset (Nov 2022 - Nov 2024) is from a Wayback Machine snapshot, has real gaps; some filled 0s may be missing data
+- Sep 2010 hours were missing in the source, restored using ID order
+- 14 removed sensors have no coordinates, so they won't show on map visuals
